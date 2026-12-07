@@ -1,132 +1,450 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>My Personal Website</title>
+
+    <meta name="description"
+          content="Matthew Scargill, PhD student in Statistical Applied Mathematics at the University of Bath.">
+
+    <title>Matthew Scargill</title>
+
+    <!-- Google Fonts -->
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap"
+          rel="stylesheet">
+
+    <!-- Icons -->
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+    <!-- Stylesheet -->
+
     <link rel="stylesheet" href="style.css">
+
+    <!-- Load saved colour theme -->
+
+    <script>
+        try {
+            const theme = localStorage.getItem("theme") ||
+                (window.matchMedia("(prefers-color-scheme: dark)").matches
+                    ? "dark" : "light");
+
+            document.documentElement.dataset.theme = theme;
+        } catch (error) {}
+    </script>
+
 </head>
 
 <body>
 
+    <!-- Navigation -->
+
     <nav>
-        <a href="#home">Home</a>
-        <a href="#about">About</a>
-        <a href="#education">Education</a>
-        <a href="#projects">Projects</a>
-        <a href="#contact">Contact</a>
+        <div class="nav-container">
+
+            <div class="nav-links">
+
+                <a href="#home">Home</a>
+                <a href="#about">About</a>
+                <a href="#education">Education</a>
+                <a href="#projects">Projects</a>
+                <a href="#contact">Contact</a>
+
+            </div>
+
+            <button id="theme-toggle"
+                    class="theme-toggle"
+                    type="button"
+                    aria-label="Toggle colour theme">
+
+                <span id="theme-icon">☾</span>
+
+            </button>
+
+        </div>
     </nav>
 
-    <header id="home">
-        <h1>Matthew Scargill</h1>
-        <p>Welcome to my personal website.</p>
-        <a class="button" href="#contact">Get in touch</a>
+
+    <!-- Introduction -->
+
+    <header id="home" class="hero">
+
+        <div class="hero-content">
+
+            <h1>Matthew Scargill</h1>
+
+            <p class="hero-subtitle">
+                PhD Student in Statistical Applied Mathematics
+            </p>
+
+            <p class="hero-university">
+                SAMBa CDT, University of Bath
+            </p>
+
+            <p class="hero-description">
+                My research interests include stochastic PDEs,
+                probability, theoretical physics and scientific
+                computing.
+            </p>
+
+            <div class="hero-actions">
+
+                <a class="button" href="#contact">
+                    Get in touch
+                </a>
+
+                <!-- GitHub profile -->
+
+                <a class="social-link"
+                   href="https://github.com/YOUR_GITHUB_USERNAME"
+                   target="_blank"
+                   rel="noopener noreferrer">
+
+                    <i class="fa-brands fa-github"
+                       aria-hidden="true"></i>
+
+                    GitHub
+
+                </a>
+
+                <!-- LinkedIn profile -->
+
+                <a class="social-link"
+                   href="https://www.linkedin.com/in/YOUR_LINKEDIN_USERNAME/"
+                   target="_blank"
+                   rel="noopener noreferrer">
+
+                    <i class="fa-brands fa-linkedin"
+                       aria-hidden="true"></i>
+
+                    LinkedIn
+
+                </a>
+
+            </div>
+
+        </div>
+
+        <div class="portrait-container">
+
+            <img src="images/profile.jpeg"
+                 alt="Matthew Scargill"
+                 class="profile-photo">
+
+        </div>
+
     </header>
 
-    <section id="about">
-        <h2>About Me</h2>
-        <p>Matthew graduated from the University of Nottingham in 2025 
-            with a Mathematics MMath. He spent the second half of his degree 
-            specialising in theoretical physics, with his final year project 
-            investigating the eigenvalue statistics of chaotic quantum systems and 
-            their connection to Random Matrix Theory. He's excited to continue his 
-            study of PDEs as well as explore probability and scientific computation 
-            at SAMBa. Beyond maths, Matthew enjoys cooking, rowing, and sea shanties
-             (clearly a pirate in another life). His favourite karaoke song is "Holding 
-             Out for a Hero" by Bonnie Tyler.</p>
-    </section>
 
-    <section id="education">
-    <h2>Education</h2>
+    <main>
 
-    <div class="education-card">
+        <!-- About -->
 
-        <img src="images/BathLogo.jpg"
-             alt="University logo"
-             class="education-logo">
+        <section id="about">
 
-        <div class="education-content">
+            <h2>About Me</h2>
 
-            <h3>University of Bath</h3>
+            <div class="about-content">
 
-            <h4>PhD in Statistical Applied Mathematics</h4>
+                <p>
+                    I graduated from the University of Nottingham
+                    in 2025 with an MMath in Mathematics. I spent
+                    the second half of my degree specialising in
+                    theoretical physics, with my final year project
+                    investigating the eigenvalue statistics of
+                    chaotic quantum systems and their connection
+                    to Random Matrix Theory.
+                </p>
 
-            <p class="education-date">
-                September 2026 – Present
+                <p>
+                    I'm currently studying for a PhD at the
+                    University of Bath through the SAMBa Centre
+                    for Doctoral Training, continuing my study of
+                    PDEs and exploring probability and scientific
+                    computation.
+                </p>
+
+                <p>
+                    Beyond maths, I enjoy cooking, rowing, and
+                    sea shanties (clearly a pirate in another life).
+                    My favourite karaoke song is
+                    <em>Holding Out for a Hero</em> by Bonnie Tyler.
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- Education -->
+
+        <section id="education">
+
+            <h2>Education</h2>
+
+
+            <!-- University of Bath -->
+
+            <article class="education-card">
+
+                <div class="logo-container">
+
+                    <img src="images/BathLogo.jpg"
+                         alt="University of Bath logo"
+                         class="education-logo">
+
+                </div>
+
+                <div class="education-content">
+
+                    <h3>University of Bath</h3>
+
+                    <h4>
+                        PhD in Statistical Applied Mathematics,
+                        SAMBa CDT
+                    </h4>
+
+                    <p class="education-date">
+                        September 2026 – Present
+                    </p>
+
+                    <p class="education-location">
+                        Bath, United Kingdom
+                    </p>
+
+                    <div class="research-description">
+
+                        <p class="research-title">
+
+                            <strong>Thesis:</strong>
+
+                            Topics in Something really awesome
+                            and important to someone presumably
+
+                        </p>
+
+                        <p>
+                            Further details of my PhD project
+                            will appear here in due course.
+                        </p>
+
+                        <p class="supervisor">
+                            Supervisor: Someone Cool Hopefully
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </article>
+
+
+            <!-- University of Nottingham -->
+
+            <article class="education-card">
+
+                <div class="logo-container">
+
+                    <img src="images/NottsLogo.png"
+                         alt="University of Nottingham logo"
+                         class="education-logo">
+
+                </div>
+
+                <div class="education-content">
+
+                    <h3>University of Nottingham</h3>
+
+                    <h4>MMath Mathematics</h4>
+
+                    <p class="education-date">
+                        September 2021 – June 2025
+                    </p>
+
+                    <p class="education-location">
+                        Nottingham, United Kingdom
+                    </p>
+
+                    <div class="research-description">
+
+                        <p class="research-title">
+
+                            <strong>Master's Project:</strong>
+
+                            Quantum Properties of Chaotic Systems
+
+                        </p>
+
+                        <p>
+                            Developed a Julia-based Boundary Element
+                            Method framework for computing eigenmodes
+                            of two-dimensional quantum billiard systems
+                            governed by the Helmholtz equation.
+                            The framework enabled statistical analysis
+                            of resonant spectra and wave-function
+                            visualisation across a range of geometries.
+                        </p>
+
+                        <p>
+                            Efficient kernel tabulation and
+                            multi-threaded matrix assembly were
+                            implemented to improve the efficiency
+                            of large-scale computations.
+                        </p>
+
+                        <p class="supervisor">
+                            Supervisor: Dr Martin Richter
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </article>
+
+        </section>
+
+
+        <!-- Projects -->
+
+        <section id="projects">
+
+            <h2>Projects</h2>
+
+            <div class="project-grid">
+
+
+                <!-- Project One -->
+
+                <a class="card project-card"
+                   href="https://github.com/MatthewScargill/Quantum-Billiards-BEM"
+                   target="_blank"
+                   rel="noopener noreferrer">
+
+                    <div class="project-heading">
+
+                        <h3>Quantum Billiards</h3>
+
+                        <i class="fa-solid fa-arrow-up-right-from-square"
+                           aria-hidden="true"></i>
+
+                    </div>
+
+                    <p>
+                        Numerical investigation of quantum chaos
+                        using the Boundary Element Method and
+                        Random Matrix Theory in Julia.
+                    </p>
+
+                </a>
+
+
+                <!-- Project Two -->
+
+                <a class="card project-card"
+                   href="https://github.com/YOUR_GITHUB_USERNAME/PROJECT_TWO"
+                   target="_blank"
+                   rel="noopener noreferrer">
+
+                    <div class="project-heading">
+
+                        <h3>Project Two</h3>
+
+                        <i class="fa-solid fa-arrow-up-right-from-square"
+                           aria-hidden="true"></i>
+
+                    </div>
+
+                    <p>
+                        More projects coming soon.
+                    </p>
+
+                </a>
+
+            </div>
+
+        </section>
+
+
+        <!-- Contact -->
+
+        <section id="contact">
+
+            <h2>Contact</h2>
+
+            <p>
+                You can reach me through any of the following:
             </p>
 
-            <p class="education-location">
-                Bath, United Kingdom
-            </p>
-
-            <p><strong> <bf>Thesis: </bf></Title> Topics in Stochastic Density Functional Theory </strong></p>
-
-            <ul>
-                this is where I would, if i had one, describe my thesis project
-            </ul>
-
-        </div>
-    </div>
-
-    <div class="education-card">
-
-        <img src="images/NottsLogo.png"
-             alt="University logo"
-             class="education-logo">
-
-        <div class="education-content">
-
-            <h3>University of Nottingham</h3>
-
-            <h4>MMath Mathematics</h4>
-
-            <p class="education-date">
-                September 2021 – June 2025
-            </p>
-
-            <p class="education-location">
-                Nottingham, United Kingdom
-            </p>
-
-            <p><strong> <bf> Master's Project:</bf></Title> Quantum Properties of Chaotic Systems</strong></p>
-
-            <ul>
-                Developed a Julia-based Boundary Element Method framework for computing eigenmodes of two-dimensional 
-                quantum billiard systems governed by the Helmholtz equation. The framework enabled statistical analysis 
-                of resonant spectra and wave-function visualisation across a range of geometries. Efficient kernel 
-                tabulation and multi-threaded matrix assembly were implemented to improve the efficiency of large-scale 
-                computations. 
-            </ul>
-
-        </div>
-    </div>
+            <div class="contact-links">
 
 
+                <!-- Email -->
 
-    <section id="projects">
-        <h2>My Projects</h2>
+                <a href="mailto:ms4917@bath.ac.uk">
 
-        <div class="card">
-            <h3>Project One</h3>
-            <p>A description of my first project.</p>
-        </div>
+                    <i class="fa-regular fa-envelope"
+                       aria-hidden="true"></i>
 
-        <div class="card">
-            <h3>Project Two</h3>
-            <p>A description of my second project.</p>
-        </div>
-    </section>
+                    ms4917@bath.ac.uk
 
-</section>
+                </a>
 
-    <section id="contact">
-        <h2>Contact Me</h2>
-        <p>ms4917@bath.ac.uk</p>
-    </section>
+
+                <!-- GitHub -->
+
+                <a href="https://github.com/YOUR_GITHUB_USERNAME"
+                   target="_blank"
+                   rel="noopener noreferrer">
+
+                    <i class="fa-brands fa-github"
+                       aria-hidden="true"></i>
+
+                    GitHub
+
+                </a>
+
+
+                <!-- LinkedIn -->
+
+                <a href="https://www.linkedin.com/in/YOUR_LINKEDIN_USERNAME/"
+                   target="_blank"
+                   rel="noopener noreferrer">
+
+                    <i class="fa-brands fa-linkedin"
+                       aria-hidden="true"></i>
+
+                    LinkedIn
+
+                </a>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- Footer -->
 
     <footer>
+
+        <p>
+            © <span id="year">2026</span> Matthew Scargill
+        </p>
+
         <p>Made by me 'n my pal Claude</p>
+
     </footer>
+
+
+    <!-- JavaScript -->
 
     <script src="script.js"></script>
 
