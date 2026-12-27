@@ -3,24 +3,25 @@
    COLOURS AND FONTS
 ======================================== */
 
+
 :root {
     color-scheme: light;
 
-    --background: #f7f8f5;
-    --surface: #ffffff;
-    --surface-alt: #edf2ef;
+    --background: #f5f2e9;
+    --surface: #ebe7dc;
+    --surface-alt: #e3e0d4;
 
-    --text: #1e293b;
-    --muted: #64748b;
+    --text: #292c28;
+    --muted: #6d7065;
 
-    --accent: #0f766e;
-    --accent-hover: #115e59;
-    --accent-soft: #dceee8;
+    --accent: #596b48;
+    --accent-hover: #435238;
+    --accent-soft: #dde4d4;
 
-    --button-text: #ffffff;
+    --button-text: #f5f2e9;
 
-    --border: #dfe5e2;
-    --nav-background: rgba(247, 248, 245, 0.95);
+    --border: #cbc8bb;
+    --nav-background: rgba(245, 242, 233, 0.95);
 
     --shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
 
@@ -29,30 +30,30 @@
 }
 
 
+
 /* Dark mode colour palette */
 
 [data-theme="dark"] {
     color-scheme: dark;
 
-    --background: #0f1724;
-    --surface: #182333;
-    --surface-alt: #1d2c3a;
+    --background: #1c201b;
+    --surface: #272c25;
+    --surface-alt: #30372d;
 
-    --text: #e5eaf0;
-    --muted: #9daec1;
+    --text: #e8e6dc;
+    --muted: #a5a99c;
 
-    --accent: #5eead4;
-    --accent-hover: #99f6e4;
-    --accent-soft: #163b3c;
+    --accent: #a3b58c;
+    --accent-hover: #c0cdaa;
+    --accent-soft: #37452f;
 
-    --button-text: #0f1724;
+    --button-text: #1c201b;
 
-    --border: #2b394b;
-    --nav-background: rgba(15, 23, 36, 0.95);
+    --border: #41483c;
+    --nav-background: rgba(28, 32, 27, 0.95);
 
     --shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
 }
-
 
 /* ========================================
    GLOBAL STYLES
