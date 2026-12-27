@@ -809,3 +809,126 @@ footer p {
         transform: none;
     }
 }
+
+
+/* ========================================
+   PROJECT CODE BLOCKS
+======================================== */
+
+.project-page .code-block {
+    margin: 25px 0;
+
+    border: 2px solid var(--accent);
+    border-radius: 8px;
+
+    overflow: hidden;
+    background: var(--surface);
+}
+
+
+/* Coloured header */
+
+.project-page .code-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    padding: 10px 16px;
+
+    background: var(--accent);
+    color: var(--button-text);
+
+    font-size: 13px;
+    font-weight: 500;
+}
+
+
+/* Language label */
+
+.project-page .code-language {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+
+/* Copy button */
+
+.project-page .copy-button {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+
+    padding: 5px 10px;
+
+    background: transparent;
+    color: var(--button-text);
+
+    border: 1px solid currentColor;
+    border-radius: 4px;
+
+    font-family: var(--body-font);
+    font-size: 12px;
+
+    cursor: pointer;
+
+    transition: background-color 0.2s ease;
+}
+
+.project-page .copy-button:hover {
+    background: rgba(128, 128, 128, 0.2);
+}
+
+.project-page .copy-button:focus-visible {
+    outline: 2px solid var(--button-text);
+    outline-offset: 2px;
+}
+
+
+/* Code content */
+
+.project-page .code-block pre {
+    margin: 0;
+    padding: 20px;
+
+    background: var(--surface);
+    color: var(--text);
+
+    border: none;
+    border-radius: 0;
+
+    overflow-x: auto;
+
+    font-family: Consolas, "Courier New", monospace;
+    font-size: 13px;
+    line-height: 1.8;
+
+    tab-size: 4;
+}
+
+.project-page .code-block code {
+    font-family: inherit;
+    font-size: inherit;
+
+    background: transparent;
+    color: inherit;
+
+    border: none;
+    padding: 0;
+}
+
+
+/* Mobile responsiveness */
+
+@media (max-width: 550px) {
+
+    .project-page .code-header {
+        padding: 8px 12px;
+    }
+
+    .project-page .code-block pre {
+        padding: 15px;
+        font-size: 12px;
+    }
+
+}

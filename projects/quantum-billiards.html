@@ -1,0 +1,1125 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <meta name="description"
+          content="Numerical investigation of quantum billiards
+          using the Boundary Element Method, spectral analysis
+          and scientific computing in Julia.">
+
+    <title>Quantum Billiards | Matthew Scargill</title>
+
+
+    <!-- Google Fonts -->
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap"
+          rel="stylesheet">
+
+
+    <!-- Icons -->
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+
+    <!-- Stylesheet -->
+
+    <link rel="stylesheet" href="../style.css">
+
+
+    <!-- Load saved colour theme -->
+
+    <script>
+        try {
+            const theme = localStorage.getItem("theme") ||
+                (window.matchMedia("(prefers-color-scheme: dark)").matches
+                    ? "dark" : "light");
+
+            document.documentElement.dataset.theme = theme;
+        } catch (error) {}
+    </script>
+
+
+    <!-- MathJax -->
+
+    <script>
+        window.MathJax = {
+            tex: {
+                inlineMath: [['$', '$'], ['\\(', '\\)']],
+                displayMath: [['$$', '$$'], ['\\[', '\\]']],
+                tags: 'ams'
+            }
+        };
+    </script>
+
+    <script defer
+            src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js">
+    </script>
+
+</head>
+
+
+<body>
+
+
+    <!-- Navigation -->
+
+    <nav>
+
+        <div class="nav-container">
+
+            <div class="nav-links">
+
+                <a href="../index.html#home">Home</a>
+                <a href="../index.html#about">About</a>
+                <a href="../index.html#education">Education</a>
+                <a href="../index.html#projects">Projects</a>
+                <a href="../index.html#contact">Contact</a>
+
+            </div>
+
+            <button id="theme-toggle"
+                    class="theme-toggle"
+                    type="button"
+                    aria-label="Toggle colour theme">
+
+                <span id="theme-icon">☾</span>
+
+            </button>
+
+        </div>
+
+    </nav>
+
+
+    <main class="project-page">
+
+
+        <!-- Project introduction -->
+
+        <header class="project-header">
+
+            
+
+
+            <h1>Quantum Billiards</h1>
+
+            <p class="project-meta">
+                Numerical Analysis · Quantum Chaos · Julia
+            </p>
+
+            <p class="project-institution">
+                Originally developed as part of my MMath
+                research project at the University of Nottingham.
+            </p>
+
+            <p class="project-institution">
+                Supervisor: Dr Martin Richter
+            </p>
+
+            <p class="project-summary">
+
+                A Julia-based computational framework for
+                investigating the spectral properties of
+                two-dimensional quantum billiards using
+                the Boundary Element Method (BEM).
+
+                The package provides tools for computing
+                resonant modes, reconstructing wavefunctions
+                and investigating the relationship between
+                classical chaos and quantum spectral statistics.
+
+            </p>
+
+
+            <div class="project-actions">
+
+                <a class="button"
+                   href="https://github.com/MatthewScargill/Quantum-Billiards-BEM"
+                   target="_blank"
+                   rel="noopener noreferrer">
+
+                    <i class="fa-brands fa-github"
+                       aria-hidden="true"></i>
+
+                    Source Code
+
+                </a>
+
+                <a class="button button-secondary"
+                   href="https://github.com/MatthewScargill/Quantum-Billiards-BEM/tree/main/rsc/docs"
+                   target="_blank"
+                   rel="noopener noreferrer">
+
+                    <i class="fa-regular fa-file-lines"
+                       aria-hidden="true"></i>
+
+                    Documentation
+
+                </a>
+
+            </div>
+
+        </header>
+
+
+        <!-- Overview -->
+
+        <section id="overview">
+
+            <h2>Overview</h2>
+
+            <p>
+
+                This project grew out of my master's research
+                into quantum chaos and has since been refined
+                into a more general computational package.
+
+                Its purpose is to investigate how the geometry
+                of a confined quantum system influences its
+                energy spectrum and stationary wavefunctions.
+
+            </p>
+
+            <p>
+
+                By discretising the boundary rather than the
+                entire interior of the billiard, the Boundary
+                Element Method provides a computational approach
+                to solving the associated eigenvalue problem.
+
+                The resulting spectra can then be analysed
+                statistically and compared with predictions
+                from Random Matrix Theory.
+
+            </p>
+
+            <p>
+
+                The original master's project provides a more
+                comprehensive introduction to the underlying
+                mathematical theory and remains a useful
+                companion to the current implementation.
+
+            </p>
+
+        </section>
+
+
+        <!-- Mathematical formulation -->
+
+        <section id="mathematics">
+
+            <h2>Mathematical Formulation</h2>
+
+
+            <h3>The Quantum Billiard Problem</h3>
+
+            <p>
+
+                Consider a quantum particle confined to a
+                bounded planar domain $\Omega \subset \mathbb{R}^2$
+                by an infinite potential at its boundary.
+
+                Inside the domain, the stationary Schrödinger
+                equation takes the form
+
+            </p>
+
+            \begin{equation}
+                -\frac{\hbar^2}{2m}\nabla^2\psi
+                = E\psi.
+            \end{equation}
+
+            <p>
+
+                Introducing the wavenumber
+
+                $k^2 = 2mE/\hbar^2$,
+
+                the problem reduces to the homogeneous
+                Helmholtz equation with Dirichlet boundary
+                conditions:
+
+            </p>
+
+            \begin{equation}
+                \begin{aligned}
+                    (\nabla^2+k^2)\psi &= 0
+                        && \text{in } \Omega, \\
+                    \psi &= 0
+                        && \text{on } \partial\Omega.
+                \end{aligned}
+            \end{equation}
+
+            <p>
+
+                Non-trivial solutions exist at a discrete
+                collection of resonant wavenumbers
+
+                $k_1,k_2,k_3,\ldots$,
+
+                which determine the energy spectrum through
+
+            </p>
+
+            \begin{equation}
+                E_n = \frac{\hbar^2 k_n^2}{2m}.
+            \end{equation}
+
+
+            <h3>Boundary Integral Formulation</h3>
+
+            <p>
+
+                The Helmholtz problem can be reformulated
+                as an integral equation involving the
+                normal derivative of the wavefunction
+                along the boundary.
+
+                This formulation uses the two-dimensional
+                outgoing free-space Green's function,
+
+            </p>
+
+            \begin{equation}
+                G_k(\mathbf{r},\mathbf{r}')
+                =
+                \frac{i}{4}
+                H_0^{(1)}
+                \left(
+                    k|\mathbf{r}-\mathbf{r}'|
+                \right),
+            \end{equation}
+
+            <p>
+
+                where $H_0^{(1)}$ denotes the Hankel
+                function of the first kind of order zero.
+
+                Defining the boundary density
+
+            </p>
+
+            \begin{equation}
+                \phi(\mathbf{r})
+                =
+                \frac{\partial\psi}{\partial n}(\mathbf{r}),
+            \end{equation}
+
+            <p>
+
+                the boundary integral equation used
+                in the project is
+
+            </p>
+
+            \begin{equation}
+                \frac{1}{2}\phi(\mathbf{r}_x)
+                =
+                \int_{\partial\Omega}
+                \frac{\partial
+                    G_k(\mathbf{r}_x,\mathbf{r}_y)}
+                    {\partial n_x}
+                \phi(\mathbf{r}_y)
+                \,\mathrm{d}s_y.
+            \end{equation}
+
+            <p>
+
+                The original two-dimensional differential
+                equation is therefore replaced by an
+                integral equation posed on the
+                one-dimensional boundary.
+
+            </p>
+
+        </section>
+
+
+        <!-- Numerical methodology -->
+
+        <section id="methodology">
+
+            <h2>Numerical Methodology</h2>
+
+
+            <h3>Nyström Discretisation</h3>
+
+            <p>
+
+                The boundary integral operator is
+                discretised using Nyström quadrature.
+
+                The boundary is represented by a collection
+                of quadrature nodes, outward unit normals
+                and integration weights.
+
+            </p>
+
+            <p>
+
+                Approximating the boundary integral by a
+                weighted sum produces a finite-dimensional
+                homogeneous system,
+
+            </p>
+
+            \begin{equation}
+                A(k)\boldsymbol{\phi}
+                =
+                \boldsymbol{0},
+            \end{equation}
+
+            <p>
+
+                where $A(k)$ is the discretised boundary
+                operator and $\boldsymbol{\phi}$ contains
+                the unknown boundary density.
+
+            </p>
+
+
+            <h3>Resonance Detection</h3>
+
+            <p>
+
+                At a resonant wavenumber, the boundary
+                operator becomes singular in the continuous
+                formulation.
+
+                Numerically, resonances can therefore be
+                approximated by locating minima of the
+                smallest singular value of $A(k)$.
+
+            </p>
+
+            \begin{equation}
+                \sigma_{\min}(A(k))
+                =
+                \min_{\|\mathbf{v}\|_2=1}
+                \|A(k)\mathbf{v}\|_2.
+            \end{equation}
+
+            <p>
+
+                The package scans a prescribed interval
+                of wavenumbers and identifies candidate
+                resonances through singular value analysis.
+
+            </p>
+
+
+            <h3>Wavefunction Reconstruction</h3>
+
+            <p>
+
+                Once a resonance has been identified,
+                the corresponding boundary density is
+                approximated from the near-nullspace of
+                the discretised operator.
+
+                The boundary integral representation can
+                then be evaluated at interior points to
+                reconstruct the stationary wavefunction
+                throughout the billiard.
+
+            </p>
+
+        </section>
+
+
+        <!-- Wavefunction visualisation -->
+
+        <section id="visualisation">
+
+            <h2>Wavefunction Visualisation</h2>
+
+            <p>
+
+                The visualisation tools allow individual
+                stationary states to be reconstructed
+                and displayed across the billiard domain.
+
+                This provides a means of examining the
+                spatial structure of quantum eigenfunctions
+                across different geometries and resonances.
+
+            </p>
+
+
+            <!--
+                Upload your eigenmode figure to:
+
+                images/quantum-billiards/eigenmode.png
+
+                Then uncomment the figure below.
+            -->
+
+            <!--
+
+            <figure class="project-figure">
+
+                <img src="../images/quantum-billiards/eigenmode.png"
+                     alt="Numerically reconstructed quantum billiard eigenmode"
+                     loading="lazy">
+
+                <figcaption>
+
+                    A stationary wavefunction reconstructed
+                    from the boundary density at a resonant
+                    wavenumber.
+
+                </figcaption>
+
+            </figure>
+
+            -->
+
+
+            <h3>Supported Geometries</h3>
+
+            <p>
+
+                The package supports a range of billiard
+                geometries, allowing comparisons between
+                systems with different classical dynamics.
+
+            </p>
+
+            <ul>
+
+                <li>Circle</li>
+
+                <li>Square</li>
+
+                <li>Rectangle</li>
+
+                <li>Cardioid</li>
+
+                <li>Bunimovich stadium</li>
+
+            </ul>
+
+        </section>
+
+
+        <!-- Spectral statistics -->
+
+        <section id="spectral-statistics">
+
+            <h2>Spectral Statistics and Quantum Chaos</h2>
+
+            <p>
+
+                One of the principal motivations for
+                computing quantum billiard spectra is
+                to investigate the connection between
+                classical dynamical behaviour and quantum
+                spectral statistics.
+
+            </p>
+
+            <p>
+
+                In particular, the statistical distribution
+                of neighbouring energy levels provides a
+                way of comparing quantum systems whose
+                classical counterparts exhibit different
+                degrees of chaotic behaviour.
+
+            </p>
+
+
+            <h3>Spectral Unfolding</h3>
+
+            <p>
+
+                Before comparing level spacing distributions,
+                the spectrum must be unfolded to remove
+                variations in the mean density of states.
+
+                The package uses Weyl's law to estimate
+                the smooth spectral counting function.
+
+            </p>
+
+            <p>
+
+                For a planar billiard with Dirichlet
+                boundary conditions, the leading area
+                and perimeter contributions are
+
+            </p>
+
+            \begin{equation}
+                \overline{N}(k)
+                \sim
+                \frac{|\Omega|}{4\pi}k^2
+                -
+                \frac{|\partial\Omega|}{4\pi}k.
+            \end{equation}
+
+            <p>
+
+                The unfolded levels are obtained through
+
+            </p>
+
+            \begin{equation}
+                \varepsilon_n
+                =
+                \overline{N}(k_n),
+            \end{equation}
+
+            <p>
+
+                with consecutive unfolded spacings given by
+
+            </p>
+
+            \begin{equation}
+                s_n
+                =
+                \varepsilon_{n+1}-\varepsilon_n.
+            \end{equation}
+
+
+            <h3>Random Matrix Theory</h3>
+
+            <p>
+
+                For generic integrable systems, the
+                unfolded level spacings are expected
+                to exhibit Poisson statistics,
+
+            </p>
+
+            \begin{equation}
+                P_{\mathrm{Poisson}}(s)
+                =
+                e^{-s}.
+            \end{equation}
+
+            <p>
+
+                For chaotic systems with the appropriate
+                time-reversal symmetry, Random Matrix Theory
+                predicts statistics associated with the
+                Gaussian Orthogonal Ensemble (GOE).
+
+                The corresponding Wigner surmise is
+
+            </p>
+
+            \begin{equation}
+                P_{\mathrm{GOE}}(s)
+                =
+                \frac{\pi}{2}s
+                \exp\left(-\frac{\pi}{4}s^2\right).
+            \end{equation}
+
+            <p>
+
+                A distinguishing feature of the latter
+                distribution is level repulsion: neighbouring
+                energy levels are less likely to lie
+                arbitrarily close together.
+
+            </p>
+
+            <p>
+
+                The spectral analysis tools in this package
+                allow numerical level spacing distributions
+                to be compared with these theoretical
+                predictions.
+
+            </p>
+
+
+            <!-- Optional spectral statistics figure -->
+
+            <!--
+
+            <figure class="project-figure">
+
+                <img src="../images/quantum-billiards/level-spacing.png"
+                     alt="Numerical level spacing distribution"
+                     loading="lazy">
+
+                <figcaption>
+
+                    Numerical nearest-neighbour level
+                    spacing statistics compared with
+                    theoretical predictions.
+
+                </figcaption>
+
+            </figure>
+
+            -->
+
+        </section>
+
+
+        <!-- Computational optimisation -->
+
+        <section id="optimisation">
+
+            <h2>Computational Optimisation</h2>
+
+            <p>
+
+                Repeated construction and analysis of the
+                boundary operator makes resonance scanning
+                a computationally demanding part of the
+                numerical method.
+
+                Several optimisations have therefore been
+                incorporated into the Julia implementation.
+
+            </p>
+
+
+            <h3>Hankel Function Tabulation</h3>
+
+            <p>
+
+                Evaluating the special functions appearing
+                in the Green's function kernel is an
+                important computational cost.
+
+                The implementation uses tabulated Hankel
+                function values to accelerate repeated
+                kernel evaluations.
+
+            </p>
+
+
+            <h3>Multithreaded Matrix Assembly</h3>
+
+            <p>
+
+                Construction of the dense boundary
+                operator is parallelised using Julia's
+                multithreading capabilities.
+
+                This allows independent matrix entries
+                to be evaluated concurrently.
+
+            </p>
+
+
+            <h3>Iterative Singular Value Analysis</h3>
+
+            <p>
+
+                A Krylov-based iterative method is used
+                to estimate the smallest singular value
+                during the resonance scan.
+
+                This targets the spectral information
+                required for resonance detection without
+                explicitly computing a complete singular
+                value decomposition at every step.
+
+            </p>
+
+            <p>
+
+                Further details of the optimisation
+                process and the development history
+                can be found in the repository's
+                accompanying documentation.
+
+            </p>
+
+        </section>
+
+
+        <!-- Package features -->
+
+        <section id="features">
+
+            <h2>Package Features</h2>
+
+            <ul>
+
+                <li>
+                    Nyström boundary discretisation for
+                    planar Helmholtz eigenvalue problems.
+                </li>
+
+                <li>
+                    Parallel assembly of boundary
+                    integral matrices.
+                </li>
+
+                <li>
+                    Accelerated Green's function
+                    kernel evaluation.
+                </li>
+
+                <li>
+                    Krylov-based resonance scanning.
+                </li>
+
+                <li>
+                    Reconstruction and visualisation
+                    of stationary wavefunctions.
+                </li>
+
+                <li>
+                    Weyl-law-based spectral unfolding.
+                </li>
+
+                <li>
+                    Nearest-neighbour spacing analysis.
+                </li>
+
+                <li>
+                    Multiple billiard geometries.
+                </li>
+
+            </ul>
+
+        </section>
+
+
+        <!-- Package structure -->
+
+        <section id="structure">
+
+            <h2>Package Structure</h2>
+
+            <p>
+
+                The implementation is organised into
+                three principal components: the boundary
+                element solver, spectral analysis and
+                visualisation.
+
+            </p>
+
+            <pre>src/
+├── BEM/
+│   ├── Mesh/
+│   ├── Kernel.jl
+│   ├── Matrix.jl
+│   ├── Resonances.jl
+│   ├── Solver.jl
+│   └── Optimisations/
+│       ├── Hankel.jl
+│       └── SingularValues.jl
+│
+├── Spectral/
+│   ├── Weyl.jl
+│   └── WignerDyson.jl
+│
+└── Visualisation/
+    ├── BilliardVis.jl
+    ├── SpacingVis.jl
+    ├── WeylComp.jl
+    └── BoundaryVis.jl</pre>
+
+
+            <h3>Boundary Element Solver</h3>
+
+            <p>
+
+                Boundary discretisation, kernel evaluation,
+                matrix construction, resonance detection
+                and reconstruction of wavefunctions.
+
+            </p>
+
+
+            <h3>Spectral Analysis</h3>
+
+            <p>
+
+                Spectral counting functions, unfolding
+                and statistical analysis of neighbouring
+                energy levels.
+
+            </p>
+
+
+            <h3>Visualisation</h3>
+
+            <p>
+
+                Plotting utilities for stationary states,
+                boundary data, spectral distributions
+                and comparisons with Weyl's law.
+
+            </p>
+
+        </section>
+
+
+        <!-- Installation -->
+
+        <section id="installation">
+
+            <h2>Installation</h2>
+
+            <p>
+
+                The package can be installed directly
+                from GitHub using Julia's built-in
+                package manager.
+
+            </p>
+
+            <pre><code class="language-julia">using Pkg
+
+Pkg.add(url="https://github.com/MatthewScargill/QuantumBilliards.jl")</code></pre>
+
+            
+        </section>
+
+
+        <!-- Example workflow -->
+
+        <section id="example">
+
+            <h2>Example Workflow</h2>
+
+            <p>
+
+                The following example constructs a
+                cardioid billiard, computes its resonant
+                wavenumbers and reconstructs one of its
+                stationary wavefunctions.
+
+            </p>
+
+
+            <h3>1. Construct the Boundary</h3>
+
+            <p>
+
+                Discretise the boundary using 700
+                quadrature points and extract the
+                corresponding geometric data.
+
+            </p>
+
+            <pre><code class="language-julia"></code>using QuantumBilliards
+
+N = 700
+
+xs, ns, w, geom_data = QuantumBilliards.cardioid_info(N)</code></pre>
+
+
+            <h3>2. Compute the Resonant Spectrum</h3>
+
+            <p>
+
+                Scan the wavenumber interval $[1,15]$
+                using 2000 evaluation points.
+
+            </p>
+
+            <pre><code class="language-julia"></code>spectrum = QuantumBilliards.resonant_modes(
+    1.0,
+    15.0,
+    2000,
+    xs,
+    ns,
+    w
+)</code></pre>
+
+
+            <h3>3. Reconstruct a Stationary State</h3>
+
+            <p>
+
+                Select the seventh detected resonance
+                and reconstruct the associated
+                wavefunction.
+
+            </p>
+
+            <pre><code class="language-julia"></code>test_res = spectrum[7]
+
+QuantumBilliards.plot_billiard(
+    xs,
+    ns,
+    w,
+    test_res
+)</code></pre>
+
+
+            <!-- Optional quickstart output -->
+
+            <!--
+
+            <figure class="project-figure">
+
+                <img src="../images/quantum-billiards/cardioid.png"
+                     alt="Stationary wavefunction in a cardioid billiard"
+                     loading="lazy">
+
+                <figcaption>
+
+                    Stationary state of a cardioid billiard
+                    generated using the example workflow.
+
+                </figcaption>
+
+            </figure>
+
+            -->
+
+        </section>
+
+
+        <!-- Documentation and resources -->
+
+        <section id="resources">
+
+            <h2>Documentation and Resources</h2>
+
+            <p>
+
+                The project repository contains the
+                source code, original master's project,
+                additional example workflows and notes
+                on computational optimisation.
+
+            </p>
+
+            <div class="project-grid">
+
+
+                <a class="card project-card"
+                   href="https://github.com/MatthewScargill/Quantum-Billiards-BEM"
+                   target="_blank"
+                   rel="noopener noreferrer">
+
+                    <div class="project-heading">
+
+                        <h3>GitHub Repository</h3>
+
+                        <i class="fa-brands fa-github"
+                           aria-hidden="true"></i>
+
+                    </div>
+
+                    <p>
+                        Source code, installation instructions
+                        and implementation details.
+                    </p>
+
+                </a>
+
+
+                <a class="card project-card"
+                   href="https://github.com/MatthewScargill/Quantum-Billiards-BEM/tree/main/rsc/docs"
+                   target="_blank"
+                   rel="noopener noreferrer">
+
+                    <div class="project-heading">
+
+                        <h3>Research and Documentation</h3>
+
+                        <i class="fa-solid fa-arrow-up-right-from-square"
+                           aria-hidden="true"></i>
+
+                    </div>
+
+                    <p>
+                        Master's project, example workflows
+                        and optimisation history.
+                    </p>
+
+                </a>
+
+            </div>
+
+        </section>
+
+
+        <!-- License and contributions -->
+
+        <section id="contributions">
+
+            <h2>Contributions</h2>
+
+            <p>
+
+                The project is open source and distributed
+                under the MIT licence.
+
+                Questions, suggestions, extensions and
+                discussions concerning the mathematical
+                or computational aspects of the project
+                are welcome.
+
+            </p>
+
+            <a href="https://github.com/MatthewScargill/Quantum-Billiards-BEM/issues"
+               target="_blank"
+               rel="noopener noreferrer">
+
+                Open an issue on GitHub
+
+                <i class="fa-solid fa-arrow-up-right-from-square"
+                   aria-hidden="true"></i>
+
+            </a>
+
+        </section>
+
+
+        <!-- Return to homepage -->
+
+        <section>
+
+            <a class="back-link"
+               href="../index.html#projects">
+
+                <i class="fa-solid fa-arrow-left"
+                   aria-hidden="true"></i>
+
+                Back to all projects
+
+            </a>
+
+        </section>
+
+    </main>
+
+
+    <!-- Footer -->
+
+    <footer>
+
+        <p>
+            © <span id="year">2026</span> Matthew Scargill
+        </p>
+
+        <p>Made by me 'n my pal Claude</p>
+
+    </footer>
+
+
+    <!-- JavaScript -->
+
+    <script src="../script.js"></script>
+
+</body>
+
+</html>
