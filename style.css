@@ -7,9 +7,9 @@
 :root {
     color-scheme: light;
 
-    --background: #f5f2e9;
-    --surface: #ebe7dc;
-    --surface-alt: #e3e0d4;
+    --background: #f5efdf;
+    --surface: #ede6d6;
+    --surface-alt: #e5dece;
 
     --text: #292c28;
     --muted: #6d7065;
@@ -20,8 +20,8 @@
 
     --button-text: #f5f2e9;
 
-    --border: #cbc8bb;
-    --nav-background: rgba(245, 242, 233, 0.95);
+    --border: #d0c7b5;
+    --nav-background: rgba(245, 239, 223, 0.95);
 
     --shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
 
